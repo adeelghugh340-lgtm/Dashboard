@@ -1,82 +1,81 @@
 
+
 "use client";
-import React, { useState, useEffect } from "react";
+
+import React, { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import Dashboard from "./Dashboard/Dashboard";
-import { Sun, Moon } from "lucide-react";
 
 export default function Home() {
+ 
   const [sideBarCollapsed, setSideBarCollapsed] = useState(false);
+
+  
   const [currentPage, setCurrentPage] = useState("Dashboard");
+
+ 
   const [darkMode, setDarkMode] = useState(false);
 
-  // ✅ FIX: Apply dark mode to full app (IMPORTANT)
+  
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+      setDarkMode(true);
+      document.documentElement.classList.add("dark");
+    } else {
+      setDarkMode(false);
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
+
+  // Save theme
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
     } else {
       document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
     }
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen bg-white text-black dark:bg-slate-900 dark:text-white transition-all duration-300">
-
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 transition-all duration-300">
       <div className="flex h-screen overflow-hidden">
 
-        {/* Sidebar */}
         <Sidebar
           collapsed={sideBarCollapsed}
-          onToggle={() => setSideBarCollapsed(!sideBarCollapsed)}
           currentPage={currentPage}
           onPageChange={setCurrentPage}
         />
 
-        {/* Main Area */}
         <div className="flex-1 flex flex-col overflow-hidden">
 
-          {/* Header + Dark Mode Button */}
-          <div className="flex items-center justify-between p-2">
+         
+     <Header
+  darkMode={darkMode}
+  onToggleTheme={() => setDarkMode(!darkMode)}
+  onToggleSidebar={() => setSideBarCollapsed(!sideBarCollapsed)}
+/>
 
-            <Header
-              onToggleSidebar={() => setSideBarCollapsed(!sideBarCollapsed)
-              }
-            />
+          <main className="flex-1 overflow-y-auto p-6">
 
-            {/* Theme Toggle Button */}
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2 mr-4 rounded-lg bg-slate-200 dark:bg-slate-800 transition-all"
-            >
-              {darkMode ? (
-                <Sun className="w-5 h-5" />
-              ) : (
-                <Moon className="w-5 h-5" />
-              )}
-            </button>
+            {currentPage === "Dashboard" && (
+              <Dashboard
+                sideBarCollapsed={sideBarCollapsed}
+                onToggleSidebar={() =>
+                  setSideBarCollapsed(!sideBarCollapsed)
+                }
+              />
+            )}
 
-          </div>
-
-          {/* Page Content */}
-          <main className="flex-1 overflow-y-auto">
-            <div className="p-6 space-y-6">
-
-              {currentPage === "Dashboard" && (
-                <Dashboard
-                  sideBarCollapsed={sideBarCollapsed}
-                  onToggleSidebar={() =>
-                    setSideBarCollapsed(!sideBarCollapsed)
-                  }
-                />
-              )}
-
-            </div>
           </main>
 
         </div>
-      </div>
 
+      </div>
     </div>
   );
 }

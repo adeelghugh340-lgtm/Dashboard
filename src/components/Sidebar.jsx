@@ -1,26 +1,23 @@
 "use client";
 import React, { useState } from 'react'
-import { GoZap } from "react-icons/go";
-import ghugh from '../assets/ghugh.png'
 import Image from "next/image";
-import adeel from "../assets/adeel.jpg";
-import { 
-  badge,
-   BarChart3,
-    Bell,
-     Calendar,
-      
-       ChevronDown,
-      
-       CreditCard,
-        FileText,
-         LayoutDashboard, 
-         MessageSquare,
-          Package, Plus, 
-          Settings, 
-          ShoppingBag, 
-          Sun, Users
-         } from 'lucide-react';
+import ghugh from "../assets/ghugh.png";
+
+import {
+  BarChart3,
+  Calendar,
+  ChevronDown,
+  CreditCard,
+  FileText,
+  LayoutDashboard,
+  MessageSquare,
+  Package,
+  Settings,
+  ShoppingBag,
+  Users,
+} from "lucide-react";
+
+import { GoZap } from "react-icons/go";
 
 
 const menuItems =[
@@ -105,7 +102,11 @@ submenu:[
     
   },
 ]
-const Sidebar = ({collapsed, onToggle,currentPage,onPageChange}) => {
+const Sidebar = ({
+  collapsed,
+  currentPage,
+  onPageChange,
+}) => {
   const [expandedItems,setExpandedItems]=useState(new Set(["analytices"]));
   const toggleExpended = (itemid)=>{
     const newExpanded = new Set(expandedItems);
@@ -119,12 +120,27 @@ const Sidebar = ({collapsed, onToggle,currentPage,onPageChange}) => {
   };
   return (
     <div className={`${
-      collapsed ? "w-20" : "w-72"
-  }  transition-all duration-300 ease-in-out bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-r border-slate-200/50 dark:border-slate-700/50 flex flex-col relative z-10`}>
+collapsed ? "w-20" : "w-72"
+}
+
+min-h-screen
+transition-all
+duration-300
+ease-in-out
+bg-white/80
+dark:bg-slate-900/80
+backdrop-blur-xl
+border-r
+border-slate-200/50
+dark:border-slate-700/50
+flex
+flex-col
+relative
+z-10`}>
         {/* logo */}
         <div className='p-6 border-b border-slate-200/50 dark:border-slate-700/50'>
         <div className='flex items-center space-x-3'>
-<div className='w-10 h-10  bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg '>
+<div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
     <GoZap  className='w-6 h-6 text-white'/>
 </div>
 {/* conditional randring */}
@@ -133,7 +149,7 @@ const Sidebar = ({collapsed, onToggle,currentPage,onPageChange}) => {
     Nexus
     </h1>
   <p className='text-xs text-slate-500 dark:text-slate-400'>
-    Admin Panel
+   Admin Dashboard
     </p>
 </div>)}
 
@@ -146,7 +162,7 @@ const Sidebar = ({collapsed, onToggle,currentPage,onPageChange}) => {
 return(
     <div key={item.id}>
       <button className={`w-full flex items-center justify-between p-3 rounded-xl transition-all duration-200  ${currentPage === item.id  && !collapsed ? 
-          "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-blue-500/25" :"text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50"}`} 
+          "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-xl shadow-blue-500/20" :"text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800"}`} 
            onClick={()=>{
             if(item.submenu){
 toggleExpended(item.id);
@@ -162,8 +178,8 @@ onPageChange(item.id)
   {!collapsed && ( 
     <>
     <span className='font-medium ml-2'>{item.label}</span>
-   {item.badge && ( <span className='px-2 py-1 text-x5 bg-red-500 text-white- rounded-full'>{item.badge}</span>)}
- {item.count && (<span className='px-2 py-1 text-x5 bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full'>
+   {item.badge && ( <span className='px-2 py-1 text-xs bg-red-500 text-white rounded-full'>{item.badge}</span>)}
+ {item.count && (<span className='px-2 py-1 text-xs bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-full'>
   {item.count}
   </span>
 )}
@@ -179,8 +195,11 @@ onPageChange(item.id)
 
 
 { !collapsed && item.submenu && (
-  <ChevronDown className='w-4 h-4 transition-transform'
-  />)}
+  <ChevronDown
+className={`w-4 h-4 transition-transform ${
+expandedItems.has(item.id) ? "rotate-180" : ""
+}`}
+/>)}
       </button>
 {/* Sub menu  */}
 
@@ -202,17 +221,17 @@ onPageChange(item.id)
 </nav>
 {/* user profile */}
 {!collapsed && <div className='p-4 border-t border-slate-200/50 dark:border-slate-700/50 '>
-<div className='flex item-center space-x-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800-50'>
+<div className='flex items-center space-x-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50'>
 
   <Image
    src={ghugh}
     alt='ghugh'
      className='w-10 h-10 rounded-full ring-2 ring-blue-500 '/>
-  <div className='flex-1 min-w-0 '>
-    <div className='flex-1 min-w-0'>
+  <div className="flex-1 min-w-0">
+    
       <p className='text-sm font-medium text-slate-800  truncate'>Adeel Ghugh</p>
-<p className='text-xs text-slate-500 dark:text-slate-400 truncate'>Administrater</p>
-    </div>
+<p className='text-xs text-slate-500 dark:text-slate-400 truncate'>Administrator</p>
+   
 
   </div>
 </div>
